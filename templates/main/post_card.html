@@ -1,0 +1,6 @@
+<article class="post-card">
+	<h3><a href="{% url 'main:blog_post' item.id %}">{{ item.title|title }}</a></h3>
+	<div class="meta">Автор: {{ item.author }} • {{ item.created|date:"d.m.Y H:i" }}</div>
+	<p>{{ item.content|truncatewords:10 }}</p>
+	<a class="btn" href="{% url 'main:blog_post' item.id %}">Читать</a>
+</article>

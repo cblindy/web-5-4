@@ -1,0 +1,6 @@
+{% extends "main/base.html" %}
+{% block title %}Время{% endblock %}
+{% block content %}
+	<h2>Серверное время</h2>
+	<p>{{ time|date:"Y-m-d H:i:s" }}</p>
+{% endblock %}

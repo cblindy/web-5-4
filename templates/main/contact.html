@@ -1,0 +1,16 @@
+{% extends "main/base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+	<h2>Свяжитесь с нами</h2>
+	{% if success_message %}
+		<p style="color:green">{{ success_message }}</p>
+	{% else %}
+		<form method="post">
+			{% csrf_token %}
+			<input type="text" name="name" placeholder="Ваше имя"><br>
+			<input type="email" name="email" placeholder="Ваш email"><br>
+			<textarea name="message" placeholder="Сообщение"></textarea><br>
+			<button type="submit">Отправить</button>
+		</form>
+	{% endif %}
+{% endblock %}

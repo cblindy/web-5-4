@@ -1,0 +1,20 @@
+{% extends "main/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+	<article class="post-detail">
+		<h2>{{ post.title|upper }}</h2>
+		<div class="meta">Автор: {{ post.author }} • {{ post.created|date:"d E Y, H:i" }}</div>
+		<p>{{ post.content }}</p>
+	</article>
+
+	<section class="related">
+		<h3>Похожие материалы</h3>
+		<ul>
+			{% for p in related %}
+				<li><a href="{% url 'main:blog_post' p.id %}">{{ p.title }}</a></li>
+			{% empty %}
+				<li>Нет материалов</li>
+			{% endfor %}
+		</ul>
+	</section>
+{% endblock %}
